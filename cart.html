@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — Groceries BW</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <header class="bg-white border-b">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="font-semibold text-lg">Groceries BW</a>
+      <nav class="flex items-center gap-4 text-sm">
+        <a href="stores.html" class="hover:text-emerald-700">Stores</a>
+        <a href="shop.html" class="hover:text-emerald-700">Shop</a>
+        <a href="cart.html" class="text-emerald-700 font-medium relative">
+          Cart <span id="cart-count" class="ml-1 inline-block min-w-[1.25rem] text-center text-xs bg-emerald-600 text-white rounded-full px-1">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold mb-6">Your cart</h1>
+
+    <div class="grid gap-6 lg:grid-cols-3">
+      <section class="lg:col-span-2">
+        <div id="cart-empty" class="hidden bg-white rounded-xl border p-6 text-gray-600">
+          Your cart is empty. <a href="shop.html" class="text-emerald-700 underline">Go shopping</a>.
+        </div>
+        <div id="cart-items" class="space-y-3"></div>
+      </section>
+
+      <aside id="checkout-panel" class="bg-white rounded-xl border p-5 h-fit">
+        <div id="totals"></div>
+
+        <form id="checkout-form" class="mt-5 space-y-3">
+          <div>
+            <label class="block text-sm font-medium mb-1">Full name</label>
+            <input required name="name" class="w-full border rounded-lg px-3 py-2 text-sm" placeholder="e.g. Kabelo M.">
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Phone</label>
+            <input required name="phone" class="w-full border rounded-lg px-3 py-2 text-sm" placeholder="7X XXX XXX">
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Delivery address</label>
+            <textarea required name="address" rows="2" class="w-full border rounded-lg px-3 py-2 text-sm" placeholder="Plot, street, ward"></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Delivery slot</label>
+            <select required name="slot" class="w-full border rounded-lg px-3 py-2 text-sm">
+              <option value="">Choose a slot</option>
+              <option>Today, 14:00–16:00</option>
+              <option>Today, 16:00–18:00</option>
+              <option>Tomorrow, 09:00–11:00</option>
+              <option>Tomorrow, 14:00–16:00</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Payment method</label>
+            <select required name="payment" class="w-full border rounded-lg px-3 py-2 text-sm">
+              <option value="">Choose payment</option>
+              <option value="Orange Money">Orange Money</option>
+              <option value="Smega">Smega</option>
+              <option value="MyZaka">MyZaka</option>
+              <option value="FNB">FNB</option>
+              <option value="Absa">Absa</option>
+              <option value="Stanbic">Stanbic</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg py-2.5 text-sm font-medium">
+            Pay (demo)
+          </button>
+          <p class="text-xs text-gray-500">Demo only — no real payment is taken.</p>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="border-t bg-white mt-10">
+    <div class="max-w-5xl mx-auto px-4 py-6 text-sm text-gray-500">
+      Demo website — payments are simulated. No real orders are placed.
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
