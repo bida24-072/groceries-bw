@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Groceries BW</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <header class="bg-white border-b">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="font-semibold text-lg">Groceries BW</a>
+      <nav class="flex items-center gap-4 text-sm">
+        <a href="stores.html" class="hover:text-emerald-700">Stores</a>
+        <a href="shop.html" class="text-emerald-700 font-medium">Shop</a>
+        <a href="cart.html" class="relative hover:text-emerald-700">
+          Cart <span id="cart-count" class="ml-1 inline-block min-w-[1.25rem] text-center text-xs bg-emerald-600 text-white rounded-full px-1">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8">
+    <div id="no-store" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
+      <p class="text-sm text-amber-900">No store selected. <a href="index.html" class="underline font-medium">Choose a store</a> first.</p>
+    </div>
+
+    <div id="store-header" class="mb-6"></div>
+
+    <div class="flex flex-wrap gap-2 mb-6" id="category-filter"></div>
+
+    <div id="product-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </main>
+
+  <footer class="border-t bg-white mt-10">
+    <div class="max-w-5xl mx-auto px-4 py-6 text-sm text-gray-500">
+      Demo website — payments are simulated. No real orders are placed.
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>
