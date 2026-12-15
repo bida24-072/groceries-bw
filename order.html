@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order confirmed — Groceries BW</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <header class="bg-white border-b">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="font-semibold text-lg">Groceries BW</a>
+      <nav class="flex items-center gap-4 text-sm">
+        <a href="stores.html" class="hover:text-emerald-700">Stores</a>
+        <a href="shop.html" class="hover:text-emerald-700">Shop</a>
+        <a href="cart.html" class="hover:text-emerald-700">Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 py-10">
+    <div id="order-content"></div>
+  </main>
+
+  <footer class="border-t bg-white mt-10">
+    <div class="max-w-5xl mx-auto px-4 py-6 text-sm text-gray-500">
+      Demo website — payments are simulated. No real orders are placed.
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    const el = document.getElementById("order-content");
+    let order;
+    try { order = JSON.parse(localStorage.getItem("bw_last_order")); } catch {}
+    if (!order) {
+      el.innerHTML = `<div class="bg-white border rounded-xl p-6 text-gray-600">No recent order. <a href="index.html" class="text-emerald-700 underline">Go home</a>.</div>`;
+    } else {
+      el.innerHTML = `
+        <div class="bg-white border rounded-xl p-6">
+          <div class="text-emerald-600 text-sm font-medium mb-1">Payment received (demo)</div>
+          <h1 class="text-2xl font-bold mb-1">Order ${order.ref} confirmed</h1>
+          <p class="text-gray-600 mb-6">We'll deliver to ${order.address} during ${order.slot}.</p>
+
+          <div class="text-sm space-y-1 mb-4">
+            <div><span class="text-gray-500">Store:</span> ${order.store}</div>
+            <div><span class="text-gray-500">Paid with:</span> ${order.payment}</div>
+            <div><span class="text-gray-500">Name:</span> ${order.name}</div>
+            <div><span class="text-gray-500">Phone:</span> ${order.phone}</div>
+          </div>
+
+          <div class="border-t pt-4">
+            <h2 class="font-semibold mb-2">Items</h2>
+            <ul class="text-sm space-y-1">
+              ${order.items.map(i => `<li class
