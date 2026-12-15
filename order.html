@@ -55,4 +55,20 @@
           <div class="border-t pt-4">
             <h2 class="font-semibold mb-2">Items</h2>
             <ul class="text-sm space-y-1">
-              ${order.items.map(i => `<li class
+              ${order.items.map(i => `<li class="flex justify-between"><span>${i.name} × ${i.qty}</span><span>${money(i.price * i.qty)}</span></li>`).join("")}
+            </ul>
+            <div class="flex justify-between text-sm mt-3"><span>Subtotal</span><span>${money(order.subtotal)}</span></div>
+            <div class="flex justify-between text-sm"><span>Delivery</span><span>${money(order.delivery)}</span></div>
+            <div class="flex justify-between font-semibold border-t mt-2 pt-2"><span>Total</span><span>${money(order.total)}</span></div>
+          </div>
+
+          <div class="mt-6 flex gap-3">
+            <a href="index.html" class="bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg px-4 py-2 text-sm font-medium">Back to home</a>
+            <a href="shop.html" class="border rounded-lg px-4 py-2 text-sm">Shop again</a>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
